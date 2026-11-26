@@ -145,12 +145,18 @@
             <td>admin/moderator only</td>
             <td>preview only, no change</td>
           </tr>
+          <tr>
+            <td>Automatic WG Sync</td>
+            <td>only if an admin switches it on (Command Center → Sync, off by default)</td>
+            <td>the same check as <code>/link-check resync</code>, by itself every 6, 12 or 24 hours (as chosen)</td>
+          </tr>
         </tbody>
       </table>
       <p>
         A resync collects <strong>no new kinds of data</strong>. It reads again the same public profile data
         already used when linking. The action is <strong>manual</strong>
-        (from time to time, by staff), not continuous in the background.
+        (from time to time, by staff) – or, only if the server's admins switch on <strong>automatic WG Sync</strong>,
+        it runs by itself every 6, 12 or 24 hours. It is never continuous.
       </p>
       <p>
         Members without a stored link <strong>on this server</strong>, or without the WG-Link role, are not updated during resync.
@@ -347,7 +353,7 @@
         <li>using the official Wargaming login flow,</li>
         <li>short-lived state parameters for the callback,</li>
         <li>access to stored links only for operation and for authorised admins/moderators (through bot commands),</li>
-        <li>resync only manually and with a cooldown, so the public APIs are not loaded without need (PR roles, if switched on: once a day; clan rank and Ranked roles: every 6 hours; always with pauses between requests).</li>
+        <li>resync manually with a cooldown, or automatically at most every 6 hours if the server switches it on, so the public APIs are not loaded without need (PR roles, if switched on: once a day; clan rank and Ranked roles: every 6 hours; always with pauses between requests).</li>
       </ul>
       <p>Absolute security on the internet cannot be guaranteed.</p>
 
@@ -495,12 +501,18 @@
             <td>nur Admin/Moderator</td>
             <td>nur Vorschau, keine Änderung</td>
           </tr>
+          <tr>
+            <td>Automatischer WG-Sync</td>
+            <td>nur wenn ein Admin ihn einschaltet (Command Center → Sync, standardmäßig aus)</td>
+            <td>dieselbe Prüfung wie <code>/link-check resync</code>, von selbst alle 6, 12 oder 24 Stunden (je nach Wahl)</td>
+          </tr>
         </tbody>
       </table>
       <p>
         Beim Resync werden <strong>keine neuen Datenarten</strong> erhoben. Es werden dieselben öffentlichen Profildaten
         erneut gelesen, die schon bei der Verknüpfung genutzt werden. Der Vorgang ist <strong>manuell</strong>
-        (von Zeit zu Zeit durch Staff), nicht dauerhaft im Hintergrund.
+        (von Zeit zu Zeit durch Staff) – oder, nur wenn die Admins des Servers den <strong>automatischen WG-Sync</strong> einschalten,
+        von selbst alle 6, 12 oder 24 Stunden. Er läuft nie dauerhaft.
       </p>
       <p>
         Mitglieder ohne gespeicherte Verknüpfung <strong>auf diesem Server</strong> oder ohne die Rolle WG-Link werden beim Resync nicht aktualisiert.
@@ -699,7 +711,7 @@
         <li>Nutzung des offiziellen Wargaming-Login-Flows,</li>
         <li>kurzlebige State-Parameter für den Callback,</li>
         <li>Zugriff auf gespeicherte Verknüpfungen nur für den Betrieb und berechtigte Admins/Moderatoren (über Bot-Befehle),</li>
-        <li>Resync nur manuell und mit Cooldown, damit die öffentlichen APIs nicht unnötig belastet werden (PR-Rollen, wenn eingeschaltet: einmal am Tag; Clan-Rang- und Ranked-Rollen: alle 6 Stunden; immer mit Pausen zwischen den Abfragen).</li>
+        <li>Resync manuell mit Cooldown oder, wenn der Server es einschaltet, automatisch höchstens alle 6 Stunden, damit die öffentlichen APIs nicht unnötig belastet werden (PR-Rollen, wenn eingeschaltet: einmal am Tag; Clan-Rang- und Ranked-Rollen: alle 6 Stunden; immer mit Pausen zwischen den Abfragen).</li>
       </ul>
       <p>Eine absolute Sicherheit im Internet kann nicht garantiert werden.</p>
 
@@ -842,12 +854,18 @@
             <td>tylko admin/moderator</td>
             <td>sam podgląd, bez zmiany</td>
           </tr>
+          <tr>
+            <td>Automatyczny WG Sync</td>
+            <td>tylko gdy admin go włączy (Command Center → Sync, domyślnie wyłączony)</td>
+            <td>to samo sprawdzenie co <code>/link-check resync</code>, samoczynnie co 6, 12 lub 24 godziny (wg wyboru)</td>
+          </tr>
         </tbody>
       </table>
       <p>
         Przy resync <strong>nie są zbierane nowe rodzaje danych</strong>. Czytane są ponownie te same publiczne dane profilu,
         które były użyte przy łączeniu. Czynność jest <strong>ręczna</strong>
-        (od czasu do czasu przez staff), a nie ciągła w tle.
+        (od czasu do czasu przez staff) – albo, tylko jeśli admini serwera włączą <strong>automatyczny WG Sync</strong>,
+        uruchamia się sama co 6, 12 lub 24 godziny. Nigdy nie działa ciągle.
       </p>
       <p>
         Członkowie bez zapisanego połączenia <strong>na tym serwerze</strong> albo bez roli WG-Link nie są aktualizowani przy resync.
@@ -1044,7 +1062,7 @@
         <li>użycie oficjalnego przepływu logowania Wargaming,</li>
         <li>krótkotrwałe parametry state dla callbacku,</li>
         <li>dostęp do zapisanych połączeń tylko dla działania oraz uprawnionych adminów/moderatorów (przez komendy bota),</li>
-        <li>resync tylko ręcznie i z cooldownem, żeby publiczne API nie były obciążane bez potrzeby (role PR, jeśli włączone: raz dziennie; role rangi w klanie i rankingowe: co 6 godzin; zawsze z przerwami między zapytaniami).</li>
+        <li>resync ręcznie z cooldownem albo, jeśli serwer to włączy, automatycznie najczęściej co 6 godzin, żeby publiczne API nie były obciążane bez potrzeby (role PR, jeśli włączone: raz dziennie; role rangi w klanie i rankingowe: co 6 godzin; zawsze z przerwami między zapytaniami).</li>
       </ul>
       <p>Bezwzględnego bezpieczeństwa w internecie nie da się zagwarantować.</p>
 
