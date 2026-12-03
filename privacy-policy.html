@@ -52,7 +52,7 @@
       <p class="meta">
         <strong>Service:</strong> WG-Link (Discord bot / Discord application)<br />
         <strong>Controller:</strong> motti_tv<br />
-        <strong>Updated:</strong> 26 November 2026
+        <strong>Updated:</strong> 3 December 2026
       </p>
       <p>
         This Privacy Policy explains which personal data is processed when you use
@@ -205,8 +205,19 @@
         on separately). If switched on, the bot reads from the Wargaming API the member’s <strong>rank in their clan</strong>
         (for example Commander or Private) and the <strong>public Ranked results</strong> (league and rank per season) and gives the
         matching Discord role. Admins can limit clan rank roles to certain clan tags. Only the role on Discord and, per server, the
-        number of members per role at the last update are kept; the Ranked results are <strong>not stored</strong>. Updates (on link, on
+        number of members per role at the last update are kept; the Ranked results are <strong>not stored</strong> (except for promotion
+        messages, see below). Updates (on link, on
         <code>/link refresh</code> and automatically every 6 hours), switching off and <code>/link unlink</code> work as for PR roles.
+      </p>
+      <p>
+        <strong>Ranked promotion messages</strong> (also <strong>off by default</strong>, only with Ranked roles switched on): if an admin
+        chooses a channel, the bot posts a short message there when a linked member reaches a higher league in the current season
+        (Silver, Gold) or, if the admin wants, starts the promotion series. The message mentions the member (without a ping) and names
+        the league; it is visible to everyone who can read that channel. For this, the bot stores <strong>per server and linked account
+        only the best league of the current season and whether a promotion series is running</strong> – no ranks, stars or battle numbers.
+        While messages are on, Ranked is checked every hour. The entry is deleted at the next check (at most about one hour) after
+        <code>/link unlink</code> or leaving the link, and for the whole server when an admin switches the messages or Ranked roles off.
+        Messages already posted stay in the channel until someone with the right to do so deletes them.
       </p>
 
       <h3>3.6 Technically necessary data</h3>
@@ -242,7 +253,7 @@
         <li><strong>No</strong> payment details</li>
         <li><strong>No</strong> private message contents for the purpose of linking (except the interactions needed for commands)</li>
         <li><strong>No</strong> lasting Wargaming access token in the link database (a login token is used only for the callback and is not stored permanently)</li>
-        <li><strong>No</strong> stored campaign, ship, or battle statistics beyond the public profile (name + clan) – with PR, clan rank or Ranked roles switched on, the public statistics, clan rank and Ranked results are only read to work out the role (see 3.5)</li>
+        <li><strong>No</strong> stored campaign, ship, or battle statistics beyond the public profile (name + clan) – with PR, clan rank or Ranked roles switched on, the public statistics, clan rank and Ranked results are only read to work out the role (see 3.5); only with Ranked promotion messages switched on the current league per account is kept (see 3.5)</li>
         <li><strong>No</strong> profiling for advertising</li>
       </ul>
 
@@ -259,6 +270,7 @@
         <li>Set and keep current the nickname (including clan tag) and the verified role</li>
         <li>Optional, only if the server switches it on: a role for the Personal Rating level (PR roles)</li>
         <li>Optional, only if the server switches it on: a role for the clan rank and for the Ranked league of the current season</li>
+        <li>Optional, only if the server switches it on: a message in a chosen channel when a member is promoted in Ranked</li>
         <li>Show link status (<code>/link status</code> and similar)</li>
         <li>User refresh (<code>/link refresh</code>) and unlink (<code>/link unlink</code>)</li>
         <li>Admin/mod functions: set up the server, check, list, scan, set nick style, resync nick/clan, remove a link, compare roles</li>
@@ -353,7 +365,7 @@
         <li>using the official Wargaming login flow,</li>
         <li>short-lived state parameters for the callback,</li>
         <li>access to stored links only for operation and for authorised admins/moderators (through bot commands),</li>
-        <li>resync manually with a cooldown, or automatically at most every 6 hours if the server switches it on, so the public APIs are not loaded without need (PR roles, if switched on: once a day; clan rank and Ranked roles: every 6 hours; always with pauses between requests).</li>
+        <li>resync manually with a cooldown, or automatically at most every 6 hours if the server switches it on, so the public APIs are not loaded without need (PR roles, if switched on: once a day; clan rank and Ranked roles: every 6 hours, Ranked every hour while promotion messages are on; always with pauses between requests).</li>
       </ul>
       <p>Absolute security on the internet cannot be guaranteed.</p>
 
@@ -407,7 +419,7 @@
       <p class="meta">
         <strong>Dienst:</strong> WG-Link (Discord-Bot / Discord-Anwendung)<br />
         <strong>Verantwortlicher:</strong> motti_tv<br />
-        <strong>Stand:</strong> 26. November 2026
+        <strong>Stand:</strong> 3. Dezember 2026
       </p>
       <p>
         Diese Datenschutzerklärung informiert darüber, welche personenbezogenen Daten bei der Nutzung von
@@ -563,7 +575,18 @@
         seinem Clan</strong> (z. B. Kommandant oder Gefreiter) und die <strong>öffentlichen Ranked-Ergebnisse</strong> (Liga und Rang je
         Saison) und vergibt die passende Discord-Rolle. Admins können Clan-Rang-Rollen auf bestimmte Clan-Tags beschränken. Gespeichert
         werden nur die Rolle auf Discord und pro Server die Anzahl der Mitglieder je Rolle beim letzten Abgleich; die Ranked-Ergebnisse
-        werden <strong>nicht gespeichert</strong>. Aktualisierung (beim Verknüpfen, bei <code>/link refresh</code> und automatisch alle 6 Stunden), Ausschalten und <code>/link unlink</code> wie bei den PR-Rollen.
+        werden <strong>nicht gespeichert</strong> (Ausnahme: Aufstiegsmeldungen, siehe unten). Aktualisierung (beim Verknüpfen, bei <code>/link refresh</code> und automatisch alle 6 Stunden), Ausschalten und <code>/link unlink</code> wie bei den PR-Rollen.
+      </p>
+      <p>
+        <strong>Ranked-Aufstiegsmeldungen</strong> (ebenfalls <strong>standardmäßig aus</strong>, nur mit eingeschalteten Ranked-Rollen): Wählt
+        ein Admin einen Kanal, schreibt der Bot dort eine kurze Nachricht, wenn ein verknüpftes Mitglied in der aktuellen Saison eine höhere
+        Liga erreicht (Silber, Gold) oder, wenn der Admin das möchte, die Aufstiegsserie beginnt. Die Nachricht erwähnt das Mitglied (ohne
+        Ping) und nennt die Liga; sie ist für alle sichtbar, die den Kanal lesen können. Dafür speichert der Bot <strong>je Server und
+        verknüpftem Account nur die beste Liga der aktuellen Saison und ob gerade eine Aufstiegsserie läuft</strong> – keine Ränge, Sterne
+        oder Gefechtszahlen. Solange die Meldungen an sind, wird Ranked stündlich geprüft. Der Eintrag wird bei der nächsten Prüfung
+        (spätestens nach etwa einer Stunde) nach <code>/link unlink</code> bzw. Ende der Verknüpfung gelöscht, für den ganzen Server, sobald
+        ein Admin die Meldungen oder die Ranked-Rollen ausschaltet. Bereits gesendete Nachrichten bleiben im Kanal, bis jemand mit den
+        nötigen Rechten sie löscht.
       </p>
 
       <h3>3.6 Technisch notwendige Daten</h3>
@@ -600,7 +623,7 @@
         <li><strong>Keine</strong> Zahlungsmitteldaten</li>
         <li><strong>Keine</strong> privaten Nachrichten-Inhalte zum Zweck der Verknüpfung (außer den für Befehle nötigen Interaktionen)</li>
         <li><strong>Kein</strong> dauerhafter Wargaming-Access-Token in der Verknüpfungsdatenbank (ein Login-Token dient nur dem Callback und wird nicht dauerhaft gespeichert)</li>
-        <li><strong>Keine</strong> gespeicherten Kampagnen-, Schiffs- oder Kampfstatistiken über das öffentliche Profil (Name + Klan) hinaus – bei eingeschalteten PR-, Clan-Rang- oder Ranked-Rollen werden öffentliche Statistiken, Clan-Rang und Ranked-Ergebnisse nur gelesen, um die Rolle zu bestimmen (siehe 3.5)</li>
+        <li><strong>Keine</strong> gespeicherten Kampagnen-, Schiffs- oder Kampfstatistiken über das öffentliche Profil (Name + Klan) hinaus – bei eingeschalteten PR-, Clan-Rang- oder Ranked-Rollen werden öffentliche Statistiken, Clan-Rang und Ranked-Ergebnisse nur gelesen, um die Rolle zu bestimmen (siehe 3.5); nur bei eingeschalteten Ranked-Aufstiegsmeldungen bleibt die aktuelle Liga je Account gespeichert (siehe 3.5)</li>
         <li><strong>Kein</strong> Profiling zu Werbezwecken</li>
       </ul>
 
@@ -617,6 +640,7 @@
         <li>Setzen und aktuell halten von Nickname (inkl. Klan-Tag) und Verifizierungs-Rolle</li>
         <li>Optional, nur wenn der Server es einschaltet: eine Rolle für die Personal-Rating-Stufe (PR-Rollen)</li>
         <li>Optional, nur wenn der Server es einschaltet: eine Rolle für den Clan-Rang und für die Ranked-Liga der aktuellen Saison</li>
+        <li>Optional, nur wenn der Server es einschaltet: eine Nachricht in einem gewählten Kanal, wenn ein Mitglied in Ranked aufsteigt</li>
         <li>Anzeige des Verknüpfungsstatus (<code>/link status</code> u. ä.)</li>
         <li>Nutzer-Aktualisierung (<code>/link refresh</code>) und Trennen (<code>/link unlink</code>)</li>
         <li>Admin-/Mod-Funktionen: Server einrichten, prüfen, listen, scannen, Nick-Stil setzen, Nick/Klan resyncen, Verknüpfung entfernen, Rollen abgleichen</li>
@@ -711,7 +735,7 @@
         <li>Nutzung des offiziellen Wargaming-Login-Flows,</li>
         <li>kurzlebige State-Parameter für den Callback,</li>
         <li>Zugriff auf gespeicherte Verknüpfungen nur für den Betrieb und berechtigte Admins/Moderatoren (über Bot-Befehle),</li>
-        <li>Resync manuell mit Cooldown oder, wenn der Server es einschaltet, automatisch höchstens alle 6 Stunden, damit die öffentlichen APIs nicht unnötig belastet werden (PR-Rollen, wenn eingeschaltet: einmal am Tag; Clan-Rang- und Ranked-Rollen: alle 6 Stunden; immer mit Pausen zwischen den Abfragen).</li>
+        <li>Resync manuell mit Cooldown oder, wenn der Server es einschaltet, automatisch höchstens alle 6 Stunden, damit die öffentlichen APIs nicht unnötig belastet werden (PR-Rollen, wenn eingeschaltet: einmal am Tag; Clan-Rang- und Ranked-Rollen: alle 6 Stunden, Ranked stündlich, solange Aufstiegsmeldungen an sind; immer mit Pausen zwischen den Abfragen).</li>
       </ul>
       <p>Eine absolute Sicherheit im Internet kann nicht garantiert werden.</p>
 
@@ -761,7 +785,7 @@
       <p class="meta">
         <strong>Usługa:</strong> WG-Link (bot Discord / aplikacja Discord)<br />
         <strong>Administrator danych:</strong> motti_tv<br />
-        <strong>Stan:</strong> 26 listopada 2026
+        <strong>Stan:</strong> 3 grudnia 2026
       </p>
       <p>
         Ta polityka prywatności informuje, jakie dane osobowe są przetwarzane przy korzystaniu z
@@ -914,8 +938,19 @@
         (każdą włącza się osobno). Po włączeniu bot odczytuje z API Wargaming <strong>rangę członka w jego klanie</strong>
         (np. Dowódca lub Szeregowy) oraz <strong>publiczne wyniki rankingowe</strong> (liga i ranga w sezonie) i nadaje odpowiednią rolę
         Discord. Admini mogą ograniczyć role rangi w klanie do wybranych tagów klanów. Zapisywana jest tylko rola na Discordzie oraz, dla
-        każdego serwera, liczba członków w każdej roli przy ostatniej aktualizacji; wyniki rankingowe <strong>nie są zapisywane</strong>.
+        każdego serwera, liczba członków w każdej roli przy ostatniej aktualizacji; wyniki rankingowe <strong>nie są zapisywane</strong>
+        (wyjątek: ogłoszenia awansów, patrz niżej).
         Aktualizacja (przy połączeniu, przy <code>/link refresh</code> i automatycznie co 6 godzin), wyłączanie i <code>/link unlink</code> działają jak przy rolach PR.
+      </p>
+      <p>
+        <strong>Ogłoszenia awansów w rankingach</strong> (również <strong>domyślnie wyłączone</strong>, tylko przy włączonych rolach rankingowych):
+        jeśli admin wybierze kanał, bot publikuje tam krótką wiadomość, gdy połączony członek osiągnie wyższą ligę w bieżącym sezonie
+        (Srebrna, Złota) albo – jeśli admin tak chce – zacznie serię awansową. Wiadomość wspomina członka (bez pingu) i podaje ligę; widzą
+        ją wszyscy, którzy mogą czytać ten kanał. W tym celu bot zapisuje <strong>dla każdego serwera i połączonego konta tylko najlepszą ligę
+        bieżącego sezonu i informację, czy trwa seria awansowa</strong> – bez rang, gwiazdek ani liczby bitew. Gdy ogłoszenia są włączone,
+        rankingi są sprawdzane co godzinę. Wpis jest usuwany przy następnym sprawdzeniu (najpóźniej po około godzinie) po
+        <code>/link unlink</code> lub zakończeniu połączenia, a dla całego serwera – gdy admin wyłączy ogłoszenia lub role rankingowe.
+        Wysłane już wiadomości zostają na kanale, dopóki ktoś z odpowiednimi uprawnieniami ich nie usunie.
       </p>
 
       <h3>3.6 Dane technicznie konieczne</h3>
@@ -951,7 +986,7 @@
         <li><strong>Żadnych</strong> danych płatniczych</li>
         <li><strong>Żadnej</strong> treści prywatnych wiadomości w celu łączenia (poza interakcjami potrzebnymi do komend)</li>
         <li><strong>Żadnego</strong> trwałego tokenu dostępu Wargaming w bazie połączeń (token logowania służy tylko callbackowi i nie jest przechowywany na stałe)</li>
-        <li><strong>Żadnych</strong> zapisanych statystyk kampanii, okrętów ani bitew poza publicznym profilem (nazwa + klan) – przy włączonych rolach PR, rangi w klanie lub rankingowych publiczne statystyki, ranga w klanie i wyniki rankingowe są tylko odczytywane, aby ustalić rolę (zob. 3.5)</li>
+        <li><strong>Żadnych</strong> zapisanych statystyk kampanii, okrętów ani bitew poza publicznym profilem (nazwa + klan) – przy włączonych rolach PR, rangi w klanie lub rankingowych publiczne statystyki, ranga w klanie i wyniki rankingowe są tylko odczytywane, aby ustalić rolę (zob. 3.5); tylko przy włączonych ogłoszeniach awansów zapisywana jest bieżąca liga każdego konta (zob. 3.5)</li>
         <li><strong>Żadnego</strong> profilowania do celów reklamowych</li>
       </ul>
 
@@ -968,6 +1003,7 @@
         <li>Ustawienie i utrzymanie aktualnego nicku (w tym tagu klanu) oraz roli weryfikacji</li>
         <li>Opcjonalnie, tylko gdy serwer to włączy: rola za poziom Personal Rating (role PR)</li>
         <li>Opcjonalnie, tylko gdy serwer to włączy: rola za rangę w klanie i za ligę rankingową bieżącego sezonu</li>
+        <li>Opcjonalnie, tylko gdy serwer to włączy: wiadomość na wybranym kanale, gdy członek awansuje w rankingach</li>
         <li>Pokazanie statusu połączenia (<code>/link status</code> i podobne)</li>
         <li>Aktualizacja przez użytkownika (<code>/link refresh</code>) i rozłączenie (<code>/link unlink</code>)</li>
         <li>Funkcje admina/moderatora: konfiguracja serwera, sprawdzanie, listy, skan, styl nicku, resync nicku/klanu, usunięcie połączenia, porównanie ról</li>
@@ -1062,7 +1098,7 @@
         <li>użycie oficjalnego przepływu logowania Wargaming,</li>
         <li>krótkotrwałe parametry state dla callbacku,</li>
         <li>dostęp do zapisanych połączeń tylko dla działania oraz uprawnionych adminów/moderatorów (przez komendy bota),</li>
-        <li>resync ręcznie z cooldownem albo, jeśli serwer to włączy, automatycznie najczęściej co 6 godzin, żeby publiczne API nie były obciążane bez potrzeby (role PR, jeśli włączone: raz dziennie; role rangi w klanie i rankingowe: co 6 godzin; zawsze z przerwami między zapytaniami).</li>
+        <li>resync ręcznie z cooldownem albo, jeśli serwer to włączy, automatycznie najczęściej co 6 godzin, żeby publiczne API nie były obciążane bez potrzeby (role PR, jeśli włączone: raz dziennie; role rangi w klanie i rankingowe: co 6 godzin, rankingi co godzinę, gdy ogłoszenia awansów są włączone; zawsze z przerwami między zapytaniami).</li>
       </ul>
       <p>Bezwzględnego bezpieczeństwa w internecie nie da się zagwarantować.</p>
 
