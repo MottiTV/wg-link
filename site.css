@@ -223,3 +223,6 @@ article footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.85rem; }
 @media (max-width: 960px) { .grid .card.wide { grid-template-columns: 1fr; gap: 20px; } }
 /* Leuchten hinter der Discord-Karte darf die Seite am Handy nicht verbreitern */
 .home .hero { overflow-x: clip; }
+/* Beispiel-Antwort von /ship */
+.card.wide .ship-demo { max-width: none; margin: 0; padding: 16px 20px; font-size: 15px; line-height: 1.7; border-left-color: #02c9b3; }
+.card.wide .ship-demo .btns { margin-top: 12px; }
