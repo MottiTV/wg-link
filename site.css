@@ -210,3 +210,16 @@ article footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.85rem; }
   body:not(.home) article.lang-block { padding: 1.25rem 1rem 1.5rem; }
   table { display: block; overflow-x: auto; }
 }
+
+/* Breite Karte: Clan-Abend-Rückblick mit Beispielbild */
+.grid .card.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: center; }
+.card.wide > div { min-width: 0; }
+.card.wide ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+.card.wide li { margin: 6px 0; }
+.card.wide li strong { color: var(--text); }
+.card.wide figure { margin: 0; min-width: 0; }
+.card.wide img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); }
+.card.wide figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+@media (max-width: 960px) { .grid .card.wide { grid-template-columns: 1fr; gap: 20px; } }
+/* Leuchten hinter der Discord-Karte darf die Seite am Handy nicht verbreitern */
+.home .hero { overflow-x: clip; }
